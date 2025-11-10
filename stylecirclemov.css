@@ -1,0 +1,58 @@
+.container
+{
+    border:1px solid black;
+    width:400px;
+    height:400px;
+    display:flex;
+    justify-content:space-between;
+    align-items: flex-end;
+    flex-direction:column;
+}
+.circleone
+{
+    border-radius:50%;
+    background-color:red;
+    width:80px;
+    height:80px;
+    border:1px solid black;
+    animation:slidedown 2s ease-in-out forwards;
+}
+.circletwo
+{
+    border-radius:50%;
+    background-color:blue;
+    width:80px;
+    height:80px;
+    border:1px solid black;
+    animation:slideup 2s ease-in-out forwards;
+}
+@keyframes slideup
+{
+     
+    0%
+   {
+        transform:translate(0,0);
+   }
+
+    100%
+   {
+        transform:translate(-350px,0);
+   }
+    
+
+}
+@keyframes slidedown
+{
+     
+    0%
+   {
+        transform:translate(0,0);
+   }
+
+    100%
+   {
+        transform:translate(-350px,0px);
+   }
+    
+
+}

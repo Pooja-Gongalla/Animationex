@@ -1,0 +1,163 @@
+.btn-style
+{
+     padding:10px 20px;
+     border:1px solid black;
+     border-radius:5px;
+     background-color:white;
+     transition: background-color 0.9s ease, transform 0.9s ease;
+}  
+button:hover
+{
+    background-color:pink;
+    transform:scale(1.1);
+}
+.productcard
+{
+   width: 200px;
+  height: 120px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 4px 2px 12px rgba(0,0,0,0.3);
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+.productcard:hover
+{
+   // transform:translateY(-20px);
+    box-shadow: 0 8px 16px rgba(163, 26, 26, 0.3);    
+}
+a {
+  position: relative;
+  text-decoration: none;
+  color: black;
+  margin: 10px;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: red;
+  transition: width 0.9s ease-out;
+}
+
+a:hover::after {
+  width: 100%;
+}
+.imgstyle
+{
+  opacity: 0.3;                /* start mostly transparent */
+  transition: opacity 1s ease-in 0.3s; /* animate opacity change */    
+}
+.imgstyle:hover
+{
+      opacity: 1;  
+}
+
+
+/*
+
+    *** 
+    This one is for tranform and box shadow difference
+    ***
+
+You can get a shadow effect even without transform, because box-shadow alone already creates that soft, elevated look.
+
+So let’s clearly understand why transform is used along with box-shadow, and what difference it makes 👇
+
+🔹 1. box-shadow alone → only shadow depth changes
+
+When you apply something like:
+
+.card {
+  transition: box-shadow 0.4s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+
+✅ The shadow fades in smoothly, making the card look elevated.
+❌ But the card itself doesn’t move or change shape — it stays flat in the same position.
+
+🔹 2. Adding transform → gives motion or interaction feel
+
+When you combine both:
+
+.card {
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+
+Now two things happen:
+
+box-shadow → adds a deeper shadow → looks like it’s lifting up.
+
+transform: scale(1.05) → slightly enlarges the card → feels like it’s coming toward the user.
+
+💥 Combined effect → looks like the card “pops up” or “rises” naturally when hovered.
+
+🎨 Visual difference
+Hover effect	What happens	Feel
+Only box-shadow	Just adds a shadow	Looks static — like lighting changed
+box-shadow + transform	Adds shadow and scales up	Looks dynamic — like the element lifted off the page
+🧠 Think of it like real life:
+
+If you shine light on a card on a table:
+
+Adding shadow makes it look higher.
+
+Actually lifting the card (transform) makes it move closer to you.
+
+Together → they simulate real “depth” and “motion.”
+
+✅ In short:
+
+box-shadow = adds depth
+
+transform = adds motion
+
+both together = realistic, smooth hover animation
+
+*/
+
+
+/*
+
+transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+
+Part	Meaning	Example
+transform	The CSS property being animated (e.g., scale, rotate, translate)	You might change this on hover like transform: scale(1.05)
+0.4s	The duration of the animation	It takes 0.4 seconds (400 ms) to complete
+ease-in-out	The timing function (how the speed changes)	Starts slow → speeds up → ends slow
+box-shadow	Another property to animate	You can add or remove a shadow smoothly
+*/
+
+/*╭────────────╮
+│   Card     │   ← border-radius makes this corner round
+╰────────────╯
+  ☁ Shadow ☁     ← blur-radius makes this shadow soft or spread
+So:
+
+The shape (corners) of the box = controlled by border-radius
+
+The softness (fade/spread) of the shadow = controlled by blur-radius
+*/
+
+
+/*box-shadow: offset-x offset-y blur-radius color;
+Part	Meaning	Example Value	Explanation
+offset-x	Horizontal position of the shadow	   0	0 means no shift left or right. Positive → right, Negative → left
+offset-y	Vertical position of the shadow	       2px	Moves the shadow 2px below the element
+blur-radius	How soft or spread out the shadow looks	  4px	The higher the value, the more blurred and subtle the shadow
+color	Color of the shadow      	rgba(0,0,0,0.2)	Black (0,0,0) with 20% opacity (0.2) — gives a light, soft shadow
+
+*/

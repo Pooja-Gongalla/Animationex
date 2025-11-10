@@ -1,0 +1,25 @@
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #ccc;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }  /* Start: no rotation */
+  100% { transform: rotate(360deg); }  /* End: rotate full circle */
+}
+
+
+/*1️⃣ animation: spin 1s linear infinite;
+
+This is a shorthand for setting multiple animation properties:
+
+Part	Meaning
+spin	The name of the keyframes animation (defined below)
+1s	Duration — the animation takes 1 second to complete one cycle
+linear	Timing function — moves at a constant speed from start to end
+infinite	Repeat forever — the animation loops continuously
+*/

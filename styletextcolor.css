@@ -1,0 +1,9 @@
+.color-text {
+  animation: colorchange 3s ease-in-out infinite alternate;
+}
+
+@keyframes colorchange {
+  0% { color: red; }
+  50% { color: blue; }
+  100% { color: green; }
+}

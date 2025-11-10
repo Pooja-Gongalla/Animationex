@@ -1,0 +1,90 @@
+.notification {
+  background: #4CAF50;
+  color: white;
+  padding: 12px;
+  position: fixed;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: slideDown 2s ease forwards;
+}
+
+@keyframes slideDown {
+  0% { top: -60px; opacity: 0; }
+  100% { top: 20px; opacity: 1; }
+}
+
+
+/*position: fixed;
+
+fixed means the element is positioned relative to the viewport, not to its parent.
+
+It stays in the same place even when you scroll the page.
+
+In your example:
+
+top: -60px;
+left: 50%;
+
+
+The notification starts above the viewport (top: -60px) and horizontally centered (left: 50%).
+
+✅ Use case: Great for notifications, alerts, or sticky banners.
+
+2️⃣ transform: translateX(-50%);
+
+This moves the element horizontally relative to itself.
+
+left: 50% positions the left edge at 50% of the viewport width.
+
+Without translateX(-50%), the element would be offset to the right because the left edge is at the center.
+
+translateX(-50%) moves it back by 50% of its own width, perfectly centering it horizontally.
+
+💡 In short: left: 50% + translateX(-50%) = perfectly centered.
+
+3️⃣ animation: slideDown 2s ease forwards;
+
+This attaches the CSS animation we defined:
+
+@keyframes slideDown {
+  0% { top: -60px; opacity: 0; }
+  100% { top: 20px; opacity: 1; }
+}
+
+
+slideDown → the keyframes name to use
+
+2s → duration of 2 seconds
+
+ease → timing function (starts slow, speeds up in middle, slows down at end)
+
+forwards → keeps the element at the end state (top: 20px; opacity: 1) after the animation finishes
+
+So the notification slides down and fades in smoothly, and stays visible after the animation.
+
+🔹 Visual Flow of .notification
+
+Start:
+
+Positioned above the screen (top: -60px)
+
+Invisible (opacity: 0)
+
+Horizontally centered
+
+During animation:
+
+Moves down from -60px → 20px
+
+Opacity changes from 0 → 1
+
+End:
+
+Fully visible
+
+Positioned at top: 20px
+
+Stays centered because of transform: translateX(-50%)
+
+*/

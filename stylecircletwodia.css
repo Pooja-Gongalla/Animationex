@@ -1,0 +1,224 @@
+.container 
+{
+      width:500px;
+      height:500px;
+      border:1px solid black;
+      display:flex;
+     flex-direction:column-reverse;
+     justify-content: space-between;
+      // align-items: flex-end; /* bottom of container */
+     // justify-content: flex-start; 
+     // gap:20px;
+ }
+.circleone 
+{ 
+      border-radius:50%;
+      width:50px;
+      height:50px;
+      border:1px solid black;
+      background-color:red;
+      animation:slidedown 2s ease-in-out forwards;
+      
+      
+}
+@keyframes slideup 
+{
+     0% {
+    transform: translate(0, 0); /* start at original position */
+  }
+  100% {
+    transform: translate(450px, 450px); /* move right and up */
+  }
+}
+@keyframes slidedown
+{
+    0% {
+        transform:translate(0,0);
+       }
+    100%
+    {
+        transform:translate(450px,-450px);
+    }
+}
+.circletwo 
+{
+      border-radius:50%;
+      width:50px;
+      height:50px;
+      border:1px solid black;
+      background-color:blue;
+       animation:slideup 2s ease-in-out forwards;
+}
+
+/*       ↑  Negative Y (up)
+            |
+ Negative X ←  (0,0)  → Positive X (right)
+            |
+            ↓  Positive Y (down)
+
+*/
+
+/*
+
+X → moves the element horizontally
+
+Positive → moves right
+
+Negative → moves left
+
+Y → moves the element vertically
+
+Positive → moves down
+
+Negative → moves up
+*/
+
+
+
+
+/* 
+ by using the positions for below code 
+   .container 
+{
+      width:500px;
+      height:500px;
+      border:1px solid black;
+      position: relative; /* important for absolute positioning of balls 
+}
+
+.circleone 
+{ 
+      border-radius:50%;
+      width:50px;
+      height:50px;
+      border:1px solid black;
+      background-color:red;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      animation:slideup 2s ease-in-out infinite alternate;
+}
+
+.circletwo 
+{
+      border-radius:50%;
+      width:50px;
+      height:50px;
+      border:1px solid black;
+      background-color:blue;
+      position: absolute;
+      top: 0;
+      left: 0;
+      animation:slidedown 2s ease-in-out infinite forwards;
+}
+
+
+@keyframes slideup 
+{
+    0% {
+        bottom: 0;
+        left: 0;
+    }
+    100% {
+        bottom: 450px;
+        left: 450px;
+    }
+}
+
+
+@keyframes slidedown
+{
+    0% {
+        top: 0;
+        left: 0;
+    }
+    100% {
+        top: 450px;
+        left: 450px;
+    }
+}
+
+*/
+
+
+
+/*transform: translate(X, Y) moves the element relative to where it currently is.
+
+Your animation slidedown moves the element from (0,0) to (450px, 450px).
+
+This movement is diagonal because both x and y values are changing.
+*/
+
+
+/*1️⃣ transform: translate(0, 0)
+
+This is the starting point of your animation (0% in keyframes).
+
+translate(x, y) moves the element relative to its original position.
+
+Here:
+
+x = 0 → no horizontal movement
+
+y = 0 → no vertical movement
+
+So, the element starts at its original position.
+
+2️⃣ transform: translate(450px, 450px)
+
+This is the ending point of your animation (100% in keyframes).
+
+Here:
+
+x = 450px → moves 450px to the right
+
+y = 450px → moves 450px down
+
+So, by the end of the animation, the element is shifted diagonally from the top-left corner of its starting point.
+*/
+
+
+/*Translate works along X and Y axes
+
+translate(X, Y) moves an element:
+
+X → horizontally (left → right)
+
+Y → vertically (top → bottom)
+
+Your keyframes:
+
+@keyframes slidedown {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(450px, 450px); }
+}
+
+
+0% → (X=0, Y=0) → original position
+
+100% → (X=450, Y=450) → moved 450px right and 450px down
+
+2️⃣ Why it appears diagonal
+
+Imagine a grid:
+
+Y
+|
+|        ● (450,450)
+|
+|
+● (0,0)  ---------------- X
+
+
+The element starts at (0,0) (top-left) and ends at (450,450) (down and right).
+
+Because both X and Y are changing at the same time, the path is diagonal (a straight line at 45°).
+
+3️⃣ How to visualize
+
+If you only changed X: moves horizontally → straight line
+
+If you only changed Y: moves vertically → straight line
+
+Changing both X and Y equally → diagonal line
+*/

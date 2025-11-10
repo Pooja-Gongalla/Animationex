@@ -1,0 +1,170 @@
+.child
+{
+    width:50%;
+    height:50%;
+    border:1px solid black;
+    background-color:red;
+   /* transition: transform 1s ease-in-out; */
+  /*transition: transform 1s linear; */
+  /*transition:transform 1s cubic-bezier(0.7,0.04,0.66,1.71) 3s; //3s is the delay*/
+  /*he easing function — it defines the speed curve of the transition (how fast or slow it accelerates and decelerates).*/
+
+
+}
+.parent
+{
+    height:400px;
+    width:400px;
+    border:1px solid black;
+    background-color:blue;
+}
+.parent:hover .child
+{
+  /* transform:translateX(100%); //here it will move the width of child not parent width */
+   animation:left-to-right 1s ease-in forwards 3 alternate 3s; 
+   /*animation:left-to-right 1s ease-in forwards infinate alternate;    put in child and
+
+   in parent:hover (animate-play-state:paused  ) by using this it animate when i put on child and pause it  when it is in parent
+        
+   */
+   /*by using 3 above the animaton occur 3 times*/
+   /*by using the alternate it will move like backward and 3s is delay*/
+}
+@keyframes left-to-right
+{
+   0%
+   {
+      transform:translateX(0);
+      background-color:red;
+   }
+   
+   33%
+   {
+       transform:translateY(100%);
+   }
+   66%
+   {
+         transform:translateX(100%) translateY(100%);
+   }
+         
+    100%
+   {
+    background-color:green;
+    transform:translateX(100%);
+   }
+   
+}
+
+/*the child (the red box) will move to the right — because the transform is applied on hover of .parent.
+*/
+
+
+
+
+
+/*animation: left-to-right 1s ease-in forwards;
+
+Here’s what each part means:
+
+Property	Meaning
+left-to-right	The name of the keyframes animation you defined with @keyframes left-to-right.
+1s	The duration — how long the animation runs (1 second here).
+ease-in	The timing function — it starts slowly and then speeds up.
+forwards	The fill mode — it keeps the final state of the animation after it finishes.
+🎯 Use of forwards
+
+Normally, when an animation ends, the element goes back to its original position (0%).
+But if you use:
+
+animation-fill-mode: forwards;
+
+
+(or the shorthand forwards in your animation property),
+the element stays in its final position (the 100% keyframe).
+
+💡 Example:
+
+animation: left-to-right 1s ease-in forwards;
+
+
+→ After the animation ends, the .child box stays moved instead of jumping back.
+
+If you don’t use forwards, the red box would return to its starting place once the hover ends.
+
+💭 About right-to-left
+
+Yes, you can create that — but only if you define a new keyframes block named right-to-left.
+
+For example 👇
+
+@keyframes right-to-left {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.parent:hover .child {
+  animation: right-to-left 1s ease-in forwards;
+}
+
+
+So right-to-left will move it back instead of forward.
+
+✅ Summary
+Term	Purpose
+forwards	Keeps the animation’s final style after it ends
+left-to-right	Just the animation name (you can use any name like bounce, moveDown, etc.)
+You can write right-to-left	Yes, if you define that keyframes block yourself
+*/
+
+
+
+/*
+Stage	From	To	Movement direction	Why
+0% → 33%	translateX(0) → translateY(100%)	⬇️ Down	X stays 0, Y increases	
+33% → 66%	translateY(100%) → translateX(100%) translateY(100%)	➡️ Right	Y stays 100%, X increases	
+66% → 100%	translateX(100%) translateY(100%) → translateX(100%)
+*/
+
+
+/*At 66%
+transform: translateX(100%) translateY(100%);
+
+
+That means:
+
+translateX(100%) → moved fully to the right
+
+translateY(100%) → moved fully down
+
+📍 So the box is now at the bottom-right corner.
+
+At 100%
+transform: translateX(100%);
+
+
+Here, there’s no translateY specified,
+so the browser automatically assumes the default Y = 0.
+
+That means:
+
+X = 100% → still at the right
+
+Y = 0 → moved back up to the top
+
+📍 So now it’s at the top-right corner.
+
+🧭 So the motion from 66% → 100% is:
+
+Bottom-right → Top-right,
+which visually appears as the box moving upward along the right edge.
+
+✅ Summary
+
+Frame	X	Y	Position	Motion
+66%	100%	100%	Bottom-right	
+100%	100%	0	Top-right	⬆️ Upward
+*/
